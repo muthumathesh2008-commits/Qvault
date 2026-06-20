@@ -1,0 +1,22 @@
+{
+  "name": "desktop-daemon",
+  "version": "1.0.0",
+  "private": true,
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@qvac/sdk": "*",
+    "shared": "*",
+    "chokidar": "^3.6.0",
+    "pdf-parse": "^1.1.1",
+    "tesseract.js": "^5.1.0",
+    "mammoth": "^1.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

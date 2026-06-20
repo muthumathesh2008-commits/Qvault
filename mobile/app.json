@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "QVault Mobile Client",
+    "slug": "qvault-mobile-client",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#121212"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.qvault.mobile"
+    },
+    "android": {
+      "package": "com.qvault.mobile"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "2cfe7172-ff1b-4aa1-96dd-b91f59f4d8a4"
+      }
+    },
+    "owner": "mathesh_404"
+  }
+}

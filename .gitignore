@@ -1,0 +1,6 @@
+mobile/.expo/
+desktop/documents/
+node_modules/
+dist/
+qvac_vector_store.json
+*.traineddata

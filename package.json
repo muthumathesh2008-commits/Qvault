@@ -6,13 +6,16 @@
     "packages/*",
     "shared",
     "desktop",
-    "mobile"
+    "mobile",
+    "frontend"
   ],
   "scripts": {
     "bootstrap": "npm install",
     "build:sdk": "npm run build --workspace=packages/qvac-sdk",
     "build:desktop": "npm run build --workspace=desktop",
-    "build": "npm run build:sdk && npm run build:desktop",
-    "start:desktop": "npm run start --workspace=desktop"
+    "build:frontend": "npm run build --workspace=frontend",
+    "build": "npm run build:sdk && npm run build:desktop && npm run build:frontend",
+    "start:desktop": "npm run start --workspace=desktop",
+    "start:frontend": "npm run dev --workspace=frontend"
   }
 }

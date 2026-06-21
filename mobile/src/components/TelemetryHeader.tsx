@@ -1,14 +1,21 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, Animated } from 'react-native';
+import { View, Text, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 
 export type ConnectionStatus = 'Connected' | 'Connecting' | 'Disconnected';
 
 interface TelemetryHeaderProps {
   status: ConnectionStatus;
   latency: number | null;
+  batteryLevel: number;
+  onToggleBattery: () => void;
 }
 
-export const TelemetryHeader: React.FC<TelemetryHeaderProps> = ({ status, latency }) => {
+export const TelemetryHeader: React.FC<TelemetryHeaderProps> = ({ 
+  status, 
+  latency,
+  batteryLevel,
+  onToggleBattery
+}) => {
   const pulseAnim = useRef(new Animated.Value(0.4)).current;
 
   // Pulse animation for status indicator
@@ -72,10 +79,19 @@ export const TelemetryHeader: React.FC<TelemetryHeaderProps> = ({ status, latenc
       </View>
       
       <View style={styles.rightSection}>
-        <Text style={styles.metricLabel}>LATENCY:</Text>
-        <Text style={[styles.metricValue, { color: latency !== null && latency < 50 ? '#10B981' : '#F59E0B' }]}>
-          {status === 'Connected' && latency !== null ? `${latency} ms` : '-- ms'}
-        </Text>
+        <View style={styles.metricGroup}>
+          <Text style={styles.metricLabel}>LATENCY:</Text>
+          <Text style={[styles.metricValue, { color: latency !== null && latency < 50 ? '#10B981' : '#F59E0B' }]}>
+            {status === 'Connected' && latency !== null ? `${latency} ms` : '-- ms'}
+          </Text>
+        </View>
+
+        <TouchableOpacity onPress={onToggleBattery} style={styles.batteryContainer}>
+          <Text style={styles.metricLabel}>BATTERY:</Text>
+          <Text style={[styles.metricValue, { color: batteryLevel < 20 ? '#EF4444' : '#10B981' }]}>
+            {batteryLevel}% {batteryLevel < 20 ? '🪫' : '🔋'}
+          </Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -122,6 +138,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  metricGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 10,
+  },
+  batteryContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#161720',
+    paddingVertical: 3,
+    paddingHorizontal: 6,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: '#252736',
+  },
   metricLabel: {
     fontSize: 9,
     color: '#848C9D',
@@ -130,7 +161,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   metricValue: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: '700',
     fontFamily: 'monospace',
   },

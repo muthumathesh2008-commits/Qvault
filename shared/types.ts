@@ -34,4 +34,9 @@ export interface UploadPacket {
   data: string; // Base64 encoded file content
 }
 
-export type P2PPacket = QueryPayload | StreamTokenPacket | CitationPacket | TelemetryPacket | UploadPacket;
+export interface AbortPayload {
+  type: 'abort';
+  queryId: string;
+}
+
+export type P2PPacket = QueryPayload | StreamTokenPacket | CitationPacket | TelemetryPacket | UploadPacket | AbortPayload;

@@ -24,6 +24,7 @@ export interface ChatMessage {
 interface ChatConsoleProps {
   messages: ChatMessage[];
   onSendMessage: (text: string) => void;
+  onStopGeneration: () => void;
   isGenerating: boolean;
   isConnected: boolean;
   onUploadFile: () => void;
@@ -95,6 +96,7 @@ const MarkdownText: React.FC<{ text: string }> = ({ text }) => {
 export const ChatConsole: React.FC<ChatConsoleProps> = ({ 
   messages, 
   onSendMessage, 
+  onStopGeneration,
   isGenerating, 
   isConnected,
   onUploadFile,
@@ -202,13 +204,15 @@ export const ChatConsole: React.FC<ChatConsoleProps> = ({
         <TouchableOpacity 
           style={[
             styles.sendBtn, 
-            isInputDisabled ? styles.sendBtnDisabled : styles.sendBtnActive
+            isGenerating 
+              ? styles.stopBtnActive 
+              : (!inputVal.trim() || !isConnected || isUploading ? styles.sendBtnDisabled : styles.sendBtnActive)
           ]}
-          onPress={handleSend}
-          disabled={isInputDisabled}
+          onPress={isGenerating ? onStopGeneration : handleSend}
+          disabled={!isGenerating && (!inputVal.trim() || !isConnected || isUploading)}
         >
-          <Text style={styles.sendBtnText}>
-            {isGenerating ? '✖' : '⚡'}
+          <Text style={[styles.sendBtnText, isGenerating && styles.stopBtnText]}>
+            {isGenerating ? '■' : '⚡'}
           </Text>
         </TouchableOpacity>
       </View>
@@ -359,6 +363,13 @@ const styles = StyleSheet.create({
     color: '#07080B',
     fontSize: 16,
     fontWeight: '700',
+  },
+  stopBtnActive: {
+    backgroundColor: '#FF4D4D',
+  },
+  stopBtnText: {
+    color: '#FFFFFF',
+    fontSize: 14,
   },
   uploadBtn: {
     width: 40,
